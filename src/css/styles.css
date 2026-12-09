@@ -6,5 +6,157 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  min-width: 320px;
+  padding: 24px;
+  background-color: #f5f5f5;
+  color: #2e2f42;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: min(100%, 1128px);
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #4e75ff;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  text-decoration: underline;
+}
+
+.page-title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 12px;
+  background-color: #fff;
+  list-style: none;
+}
+
+.gallery-item {
+  overflow: hidden;
+}
+
+.gallery-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 250ms ease, filter 250ms ease;
+}
+
+.gallery-link:hover .gallery-image,
+.gallery-link:focus-visible .gallery-image {
+  transform: scale(1.04);
+  filter: brightness(0.9);
+}
+
+.gallery-link:focus-visible {
+  outline: 2px solid #4e75ff;
+  outline-offset: 3px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 360px);
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #2e2f42;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.form-label input,
+.form-label textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #808080;
+  border-radius: 2px;
+  color: #2e2f42;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.form-label input {
+  height: 36px;
+}
+
+.form-label textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-label input:focus,
+.form-label textarea:focus {
+  border-color: #4e75ff;
+  outline: none;
+}
+
+.submit-button {
+  align-self: flex-start;
+  min-width: 80px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #4e75ff;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.submit-button:hover,
+.submit-button:focus-visible {
+  background-color: #6c8cff;
+}
+
+.glightbox-clean .gslide-description {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
